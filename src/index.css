@@ -1,0 +1,259 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* BidnBook Design System - Travel Aggregator Platform */
+
+@layer base {
+  :root {
+    /* Core Colors - Navy & Sky Blue Theme */
+    --background: 210 20% 98%;
+    --foreground: 215 50% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 50% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 50% 15%;
+
+    /* Navy Blue Primary */
+    --primary: 215 60% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Light Gray Secondary */
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 215 50% 20%;
+
+    /* Muted Grays */
+    --muted: 210 15% 94%;
+    --muted-foreground: 215 15% 45%;
+
+    /* Sky Blue Accent */
+    --accent: 195 85% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Teal for CTAs */
+    --cta: 180 65% 40%;
+    --cta-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success Green */
+    --success: 150 60% 40%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning Orange */
+    --warning: 35 90% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 195 85% 45%;
+
+    --radius: 0.625rem;
+
+    /* Custom Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(215 60% 25%) 0%, hsl(215 55% 35%) 50%, hsl(195 85% 45%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 20% 98%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(195 85% 45%) 0%, hsl(180 65% 40%) 100%);
+    --gradient-bid: linear-gradient(135deg, hsl(35 90% 55%) 0%, hsl(25 85% 50%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(215 50% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(215 50% 15% / 0.1), 0 2px 4px -2px hsl(215 50% 15% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(215 50% 15% / 0.1), 0 4px 6px -4px hsl(215 50% 15% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(215 50% 15% / 0.1), 0 8px 10px -6px hsl(215 50% 15% / 0.1);
+    --shadow-card: 0 4px 20px -2px hsl(215 50% 15% / 0.08);
+    --shadow-card-hover: 0 12px 30px -4px hsl(215 50% 15% / 0.15);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 215 50% 20%;
+    --sidebar-primary: 215 60% 25%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 96%;
+    --sidebar-accent-foreground: 215 50% 20%;
+    --sidebar-border: 210 20% 90%;
+    --sidebar-ring: 195 85% 45%;
+  }
+
+  .dark {
+    --background: 215 50% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 215 45% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 215 45% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 195 85% 55%;
+    --primary-foreground: 215 50% 10%;
+
+    --secondary: 215 40% 18%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 215 35% 20%;
+    --muted-foreground: 210 15% 60%;
+
+    --accent: 195 85% 50%;
+    --accent-foreground: 215 50% 10%;
+
+    --cta: 180 65% 45%;
+    --cta-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 150 55% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 35 85% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 215 40% 20%;
+    --input: 215 40% 20%;
+    --ring: 195 85% 50%;
+
+    --sidebar-background: 215 45% 10%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 195 85% 55%;
+    --sidebar-primary-foreground: 215 50% 10%;
+    --sidebar-accent: 215 40% 15%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 215 40% 18%;
+    --sidebar-ring: 195 85% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Card Hover Effect */
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+  .card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+
+  /* Hero Gradient Background */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  /* Accent Gradient Button */
+  .btn-gradient {
+    background: var(--gradient-accent);
+    @apply text-accent-foreground font-semibold transition-all duration-200;
+  }
+  .btn-gradient:hover {
+    @apply opacity-90 scale-[1.02];
+  }
+
+  /* Bid Gradient */
+  .bid-gradient {
+    background: var(--gradient-bid);
+  }
+
+  /* Glass Effect */
+  .glass {
+    @apply bg-card/80 backdrop-blur-md border border-border/50;
+  }
+
+  /* Underline Animation */
+  .underline-animate {
+    @apply relative;
+  }
+  .underline-animate::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all duration-300;
+  }
+  .underline-animate:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  /* Fade In Animation */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  /* Stagger delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
